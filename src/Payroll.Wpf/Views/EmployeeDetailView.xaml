@@ -1,0 +1,142 @@
+<UserControl x:Class="Payroll.Wpf.Views.EmployeeDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AutomationProperties.AutomationId="EmployeeDetailView">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock AutomationProperties.AutomationId="EmployeeDetailName" Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+                    <TextBlock Style="{StaticResource PageSubtitle}">
+                        <Run Text="{Binding Employee.EmployeeNumber, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding Employee.JobTitle, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding Employee.Department.Name, Mode=OneWay}" />
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button AutomationProperties.AutomationId="EmployeeDetailBack" Content="Back" Command="{Binding BackCommand}"
+                            Visibility="{Binding CanGoBack, Converter={StaticResource BoolToVisibility}}" />
+                    <Button AutomationProperties.AutomationId="EmployeeDetailEdit" Content="Edit" Margin="0"
+                            Style="{StaticResource PrimaryButton}" Command="{Binding EditCommand}"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+            </DockPanel>
+
+            <TextBlock Style="{StaticResource ErrorText}" Margin="0,0,0,8" Text="{Binding ErrorMessage}"
+                       Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVisibility}}" />
+
+            <!-- Profile -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="140" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="140" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Email" Foreground="{StaticResource MutedTextBrush}" />
+                    <TextBlock Grid.Column="1" AutomationProperties.AutomationId="EmployeeDetailEmail" Text="{Binding Employee.Email}" />
+                    <TextBlock Grid.Column="2" Text="Phone" Foreground="{StaticResource MutedTextBrush}" />
+                    <TextBlock Grid.Column="3" Text="{Binding Employee.Phone, TargetNullValue='-'}" />
+                    <TextBlock Grid.Row="1" Text="Hire date" Foreground="{StaticResource MutedTextBrush}" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Employee.HireDate, StringFormat=D}" />
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="Status" Foreground="{StaticResource MutedTextBrush}" />
+                    <TextBlock Grid.Row="1" Grid.Column="3" AutomationProperties.AutomationId="EmployeeDetailStatus" Text="{Binding Employee.Status}" />
+                    <TextBlock Grid.Row="2" Text="Pay" Foreground="{StaticResource MutedTextBrush}" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" AutomationProperties.AutomationId="EmployeeDetailPay" Text="{Binding PayDescription}" />
+                    <TextBlock Grid.Row="2" Grid.Column="2" Text="Pension plan" Foreground="{StaticResource MutedTextBrush}" />
+                    <CheckBox Grid.Row="2" Grid.Column="3" IsChecked="{Binding Employee.PensionOptIn, Mode=OneWay}" IsEnabled="False"
+                              AutomationProperties.Name="Pension plan" />
+                </Grid>
+            </Border>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Salary history -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <DockPanel LastChildFill="False">
+                            <TextBlock Text="Salary history" Style="{StaticResource SectionTitle}" />
+                            <Button DockPanel.Dock="Right" AutomationProperties.AutomationId="AddRaiseButton" Content="Add raise" Margin="0"
+                                    Command="{Binding ToggleRaiseFormCommand}"
+                                    Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}" />
+                        </DockPanel>
+
+                        <Border Visibility="{Binding IsRaiseFormOpen, Converter={StaticResource BoolToVisibility}}"
+                                Background="#F8FAFC" Padding="12" Margin="0,8" CornerRadius="4">
+                            <StackPanel>
+                                <StackPanel Style="{StaticResource FormField}">
+                                    <Label Content="{Binding RaiseLabel}" Target="{Binding ElementName=RaiseAmountBox}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox x:Name="RaiseAmountBox" AutomationProperties.AutomationId="RaiseAmount"
+                                             Text="{Binding RaiseAmount, UpdateSourceTrigger=PropertyChanged, TargetNullValue=''}" />
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource FormField}">
+                                    <Label Content="Effective _date" Target="{Binding ElementName=RaiseDateBox}" Style="{StaticResource FieldLabel}" />
+                                    <DatePicker x:Name="RaiseDateBox" AutomationProperties.AutomationId="RaiseEffectiveDate" SelectedDate="{Binding RaiseDate}" />
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource FormField}">
+                                    <Label Content="_Reason" Target="{Binding ElementName=RaiseReasonBox}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox x:Name="RaiseReasonBox" AutomationProperties.AutomationId="RaiseReason"
+                                             Text="{Binding RaiseReason, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button AutomationProperties.AutomationId="SaveRaiseButton" Content="Save raise"
+                                            Style="{StaticResource PrimaryButton}" Command="{Binding SaveRaiseCommand}" />
+                                    <Button Content="Cancel" Command="{Binding ToggleRaiseFormCommand}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <DataGrid AutomationProperties.AutomationId="SalaryHistoryGrid" ItemsSource="{Binding SalaryHistory}" MaxHeight="260">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Effective" Binding="{Binding EffectiveDate, StringFormat=d}" Width="90" />
+                                <DataGridTextColumn Header="Annual" Binding="{Binding AnnualSalary, StringFormat=N0}" Width="90" />
+                                <DataGridTextColumn Header="Hourly" Binding="{Binding HourlyRate, StringFormat=N2}" Width="70" />
+                                <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <TextBlock Text="Deductions" Style="{StaticResource SectionTitle}" Margin="0,16,0,8" />
+                        <ItemsControl AutomationProperties.AutomationId="EmployeeDeductions" ItemsSource="{Binding Deductions}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Margin="0,2">
+                                        <Run Text="{Binding DeductionType.Name, Mode=OneWay}" /><Run Text=": " /><Run Text="{Binding Amount, Mode=OneWay, StringFormat=C2}" /><Run Text=" / month" />
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Payslips -->
+                <Border Grid.Column="2" Style="{StaticResource Card}" VerticalAlignment="Top">
+                    <StackPanel>
+                        <DockPanel LastChildFill="False">
+                            <TextBlock Text="Payslips" Style="{StaticResource SectionTitle}" />
+                            <Button DockPanel.Dock="Right" AutomationProperties.AutomationId="OpenPayslipButton" Content="View payslip" Margin="0"
+                                    Command="{Binding OpenPayslipCommand}" />
+                        </DockPanel>
+                        <DataGrid AutomationProperties.AutomationId="EmployeePayslipsGrid" ItemsSource="{Binding Payslips}"
+                                  SelectedItem="{Binding SelectedPayslip}" MaxHeight="360" Margin="0,8,0,0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Period" Binding="{Binding PayRun.PeriodLabel}" Width="*" />
+                                <DataGridTextColumn Header="Gross" Binding="{Binding Gross, StringFormat=C2}" Width="100" />
+                                <DataGridTextColumn Header="Net" Binding="{Binding Net, StringFormat=C2}" Width="100" />
+                                <DataGridTextColumn Header="Status" Binding="{Binding PayRun.Status}" Width="80" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

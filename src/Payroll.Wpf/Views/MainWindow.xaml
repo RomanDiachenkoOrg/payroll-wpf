@@ -1,0 +1,63 @@
+<Window x:Class="Payroll.Wpf.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Acme Payroll"
+        AutomationProperties.AutomationId="MainWindow"
+        Width="1280" Height="800" MinWidth="960" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Side menu -->
+        <DockPanel Grid.Column="0" Background="{StaticResource SidebarBrush}">
+            <StackPanel DockPanel.Dock="Top" Margin="20,22,20,18">
+                <TextBlock Text="Acme Payroll" Foreground="White" FontSize="18" FontWeight="SemiBold" />
+                <TextBlock Text="People &amp; pay" Foreground="#94A3B8" FontSize="12" />
+            </StackPanel>
+
+            <StackPanel DockPanel.Dock="Bottom" Margin="20,12,20,20">
+                <TextBlock AutomationProperties.AutomationId="CurrentUserName"
+                           Text="{Binding UserDisplayName}" Foreground="White" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock AutomationProperties.AutomationId="CurrentUserRole"
+                           Text="{Binding RoleName}" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,10" />
+                <Button AutomationProperties.AutomationId="SignOutButton"
+                        Content="Sign out"
+                        Margin="0"
+                        HorizontalAlignment="Stretch"
+                        Background="Transparent"
+                        Foreground="#E2E8F0"
+                        BorderBrush="#475569"
+                        Command="{Binding SignOutCommand}" />
+            </StackPanel>
+
+            <ListBox AutomationProperties.AutomationId="NavigationMenu"
+                     AutomationProperties.Name="Main menu"
+                     ItemsSource="{Binding NavItems}"
+                     SelectedItem="{Binding SelectedNavItem}"
+                     ItemContainerStyle="{StaticResource NavListBoxItem}"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Glyph}" FontFamily="Segoe MDL2 Assets" Width="28" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <!-- Content region -->
+        <ContentControl Grid.Column="1"
+                        AutomationProperties.AutomationId="ContentRegion"
+                        Margin="28,24"
+                        Focusable="False"
+                        Content="{Binding CurrentViewModel}" />
+    </Grid>
+</Window>

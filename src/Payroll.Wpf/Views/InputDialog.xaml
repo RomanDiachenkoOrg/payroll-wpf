@@ -1,0 +1,24 @@
+<Window x:Class="Payroll.Wpf.Views.InputDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        AutomationProperties.AutomationId="InputDialog"
+        Width="420" SizeToContent="Height"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource SurfaceBrush}"
+        FocusManager.FocusedElement="{Binding ElementName=ValueBox}">
+    <StackPanel Margin="20">
+        <Label x:Name="MessageLabel" Target="{Binding ElementName=ValueBox}" Padding="0,0,0,6" />
+        <TextBox x:Name="ValueBox"
+                 AutomationProperties.AutomationId="InputDialogText"
+                 AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" VerticalContentAlignment="Top" />
+        <TextBlock x:Name="ErrorLabel" Style="{StaticResource ErrorText}" Margin="0,6,0,0" Visibility="Collapsed"
+                   Text="This field is required." />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button AutomationProperties.AutomationId="InputDialogOk" Content="OK" IsDefault="True"
+                    Style="{StaticResource PrimaryButton}" Click="OnOk" />
+            <Button AutomationProperties.AutomationId="InputDialogCancel" Content="Cancel" IsCancel="True" Margin="0" />
+        </StackPanel>
+    </StackPanel>
+</Window>

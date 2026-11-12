@@ -1,0 +1,105 @@
+<Window x:Class="Payroll.Wpf.Views.EmployeeEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding Title}"
+        AutomationProperties.AutomationId="EmployeeEditDialog"
+        Width="560" SizeToContent="Height"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource SurfaceBrush}"
+        FocusManager.FocusedElement="{Binding ElementName=FirstNameBox}">
+    <StackPanel Margin="24">
+        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" Margin="0,0,0,16" />
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.Column="0" Style="{StaticResource FormField}">
+                <Label Content="_First name *" Target="{Binding ElementName=FirstNameBox}" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="FirstNameBox" AutomationProperties.AutomationId="EmployeeFirstName"
+                         Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Grid.Row="0" Grid.Column="2" Style="{StaticResource FormField}">
+                <Label Content="_Last name *" Target="{Binding ElementName=LastNameBox}" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="LastNameBox" AutomationProperties.AutomationId="EmployeeLastName"
+                         Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Grid.Column="0" Style="{StaticResource FormField}">
+                <Label Content="_Email *" Target="{Binding ElementName=EmailBox}" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="EmailBox" AutomationProperties.AutomationId="EmployeeEmail"
+                         Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="2" Style="{StaticResource FormField}">
+                <Label Content="P_hone" Target="{Binding ElementName=PhoneBox}" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="PhoneBox" AutomationProperties.AutomationId="EmployeePhone"
+                         Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged, TargetNullValue=''}" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Grid.Column="0" Style="{StaticResource FormField}">
+                <Label Content="_Job title *" Target="{Binding ElementName=JobTitleBox}" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="JobTitleBox" AutomationProperties.AutomationId="EmployeeJobTitle"
+                         Text="{Binding JobTitle, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="2" Style="{StaticResource FormField}">
+                <Label Content="_Department *" Target="{Binding ElementName=DepartmentBox}" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="DepartmentBox" AutomationProperties.AutomationId="EmployeeDepartment"
+                          ItemsSource="{Binding Departments}" DisplayMemberPath="Name"
+                          SelectedItem="{Binding Department}" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" Grid.Column="0" Style="{StaticResource FormField}">
+                <Label Content="_Hire date *" Target="{Binding ElementName=HireDateBox}" Style="{StaticResource FieldLabel}" />
+                <DatePicker x:Name="HireDateBox" AutomationProperties.AutomationId="EmployeeHireDate"
+                            SelectedDate="{Binding HireDate}" />
+            </StackPanel>
+            <StackPanel Grid.Row="3" Grid.Column="2" Style="{StaticResource FormField}">
+                <Label Content="Pay _type" Target="{Binding ElementName=PayTypeBox}" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="PayTypeBox" AutomationProperties.AutomationId="EmployeePayType"
+                          ItemsSource="{Binding PayTypes}" SelectedItem="{Binding PayType}" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="4" Grid.Column="0" Style="{StaticResource FormField}"
+                        Visibility="{Binding IsSalaried, Converter={StaticResource BoolToVisibility}}">
+                <Label Content="Annual _salary (USD) *" Target="{Binding ElementName=SalaryBox}" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="SalaryBox" AutomationProperties.AutomationId="EmployeeAnnualSalary"
+                         Text="{Binding AnnualSalary, UpdateSourceTrigger=PropertyChanged, TargetNullValue=''}" />
+            </StackPanel>
+            <StackPanel Grid.Row="4" Grid.Column="0" Style="{StaticResource FormField}"
+                        Visibility="{Binding IsHourly, Converter={StaticResource BoolToVisibility}}">
+                <Label Content="Hourly _rate (USD) *" Target="{Binding ElementName=RateBox}" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="RateBox" AutomationProperties.AutomationId="EmployeeHourlyRate"
+                         Text="{Binding HourlyRate, UpdateSourceTrigger=PropertyChanged, TargetNullValue=''}" />
+            </StackPanel>
+            <CheckBox Grid.Row="4" Grid.Column="2" VerticalAlignment="Center"
+                      AutomationProperties.AutomationId="EmployeePensionOptIn"
+                      Content="Pension plan (3%)" IsChecked="{Binding PensionOptIn}" />
+
+            <TextBlock Grid.Row="5" Grid.ColumnSpan="3"
+                       AutomationProperties.AutomationId="EmployeeFormError"
+                       Style="{StaticResource ErrorText}"
+                       Text="{Binding ErrorMessage}"
+                       Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVisibility}}" />
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button AutomationProperties.AutomationId="EmployeeSaveButton" Content="Save" IsDefault="True"
+                    Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}" />
+            <Button AutomationProperties.AutomationId="EmployeeCancelButton" Content="Cancel" Margin="0"
+                    Command="{Binding CancelCommand}" />
+        </StackPanel>
+    </StackPanel>
+</Window>

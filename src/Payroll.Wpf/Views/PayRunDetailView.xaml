@@ -1,0 +1,72 @@
+<UserControl x:Class="Payroll.Wpf.Views.PayRunDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AutomationProperties.AutomationId="PayRunDetailView">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+                    <TextBlock Style="{StaticResource PageSubtitle}">
+                        <Run Text="{Binding Run.PeriodStart, Mode=OneWay, StringFormat=d}" /><Run Text=" - " /><Run Text="{Binding Run.PeriodEnd, Mode=OneWay, StringFormat=d}" /><Run Text=" · pay date " /><Run Text="{Binding Run.PayDate, Mode=OneWay, StringFormat=d}" />
+                    </TextBlock>
+                </StackPanel>
+                <Button DockPanel.Dock="Right" VerticalAlignment="Top" Margin="0"
+                        AutomationProperties.AutomationId="PayRunBack" Content="Back" Command="{Binding BackCommand}" />
+            </DockPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <TextBlock Text="Status:" Margin="0,0,8,0" VerticalAlignment="Center" />
+                <Border Style="{StaticResource StatusBadge}">
+                    <TextBlock AutomationProperties.AutomationId="PayRunStatus" Text="{Binding Status}" />
+                </Border>
+                <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource MutedTextBrush}"
+                           Text="This pay run is paid and locked."
+                           Visibility="{Binding IsLocked, Converter={StaticResource BoolToVisibility}}" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <Button AutomationProperties.AutomationId="CalculatePayRunButton" Content="Calculate"
+                        Style="{StaticResource PrimaryButton}" Command="{Binding CalculateCommand}" />
+                <Button AutomationProperties.AutomationId="ApprovePayRunButton" Content="Approve"
+                        Style="{StaticResource SuccessButton}" Command="{Binding ApproveCommand}" />
+                <Button AutomationProperties.AutomationId="MarkPaidButton" Content="Mark as paid" Command="{Binding MarkPaidCommand}" />
+                <Button AutomationProperties.AutomationId="ExportPayRunCsvButton" Content="Export CSV" Command="{Binding ExportCommand}" />
+                <Button AutomationProperties.AutomationId="ViewPayslipButton" Content="View payslip" Command="{Binding OpenPayslipCommand}" />
+            </StackPanel>
+
+            <TextBlock Style="{StaticResource ErrorText}" Margin="0,0,0,8" Text="{Binding ErrorMessage}"
+                       AutomationProperties.AutomationId="PayRunError"
+                       Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVisibility}}" />
+        </StackPanel>
+
+        <Border DockPanel.Dock="Bottom" Style="{StaticResource Card}" Margin="0,10,0,0" Padding="12">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Margin="0,0,24,0"><Run Text="Payslips: " /><Run Text="{Binding Payslips.Count, Mode=OneWay}" /></TextBlock>
+                <TextBlock Margin="0,0,24,0"><Run Text="Gross: " /><Run AutomationProperties.AutomationId="PayRunTotalGross" Text="{Binding TotalGross, Mode=OneWay, StringFormat=C2}" FontWeight="SemiBold" /></TextBlock>
+                <TextBlock Margin="0,0,24,0"><Run Text="Deductions: " /><Run Text="{Binding TotalDeductions, Mode=OneWay, StringFormat=C2}" FontWeight="SemiBold" /></TextBlock>
+                <TextBlock><Run Text="Net: " /><Run AutomationProperties.AutomationId="PayRunTotalNet" Text="{Binding TotalNet, Mode=OneWay, StringFormat=C2}" FontWeight="SemiBold" /></TextBlock>
+            </StackPanel>
+        </Border>
+
+        <DataGrid AutomationProperties.AutomationId="PayslipsGrid"
+                  AutomationProperties.Name="Payslips"
+                  ItemsSource="{Binding Payslips}"
+                  SelectedItem="{Binding SelectedPayslip}"
+                  MouseDoubleClick="OnRowDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="No." Binding="{Binding Employee.EmployeeNumber}" Width="70" />
+                <DataGridTextColumn Header="Employee" Binding="{Binding Employee.FullName}" Width="*" />
+                <DataGridTextColumn Header="Department" Binding="{Binding Employee.Department.Name}" Width="110" />
+                <DataGridTextColumn Header="Reg. h" Binding="{Binding RegularHours, StringFormat='0.##'}" Width="60" ElementStyle="{StaticResource NumericCell}" />
+                <DataGridTextColumn Header="OT h" Binding="{Binding OvertimeHours, StringFormat='0.##'}" Width="55" ElementStyle="{StaticResource NumericCell}" />
+                <DataGridTextColumn Header="Gross" Binding="{Binding Gross, StringFormat=C2}" Width="100" ElementStyle="{StaticResource NumericCell}" />
+                <DataGridTextColumn Header="Tax" Binding="{Binding IncomeTax, StringFormat=C2}" Width="90" ElementStyle="{StaticResource NumericCell}" />
+                <DataGridTextColumn Header="Social" Binding="{Binding SocialContribution, StringFormat=C2}" Width="85" ElementStyle="{StaticResource NumericCell}" />
+                <DataGridTextColumn Header="Pension" Binding="{Binding Pension, StringFormat=C2}" Width="85" ElementStyle="{StaticResource NumericCell}" />
+                <DataGridTextColumn Header="Other" Binding="{Binding OtherDeductions, StringFormat=C2}" Width="80" ElementStyle="{StaticResource NumericCell}" />
+                <DataGridTextColumn Header="Net" Binding="{Binding Net, StringFormat=C2}" Width="100" ElementStyle="{StaticResource NumericCell}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

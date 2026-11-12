@@ -1,0 +1,60 @@
+<UserControl x:Class="Payroll.Wpf.Views.PayRunsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AutomationProperties.AutomationId="PayRunsView">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Pay runs" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="Monthly pay runs move from Draft to Calculated, Approved and Paid. Paid runs are locked."
+                       Style="{StaticResource PageSubtitle}" />
+
+            <WrapPanel Margin="0,0,0,12">
+                <StackPanel Margin="0,0,8,0">
+                    <Label Content="_Month" Target="{Binding ElementName=MonthBox}" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="MonthBox" Width="70" AutomationProperties.AutomationId="NewPayRunMonth"
+                              ItemsSource="{Binding Months}" SelectedItem="{Binding NewMonth}" />
+                </StackPanel>
+                <StackPanel Margin="0,0,12,0">
+                    <Label Content="_Year" Target="{Binding ElementName=YearBox}" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="YearBox" Width="80" AutomationProperties.AutomationId="NewPayRunYear"
+                              ItemsSource="{Binding Years}" SelectedItem="{Binding NewYear}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <Button AutomationProperties.AutomationId="CreatePayRunButton" Content="Create pay run"
+                            Style="{StaticResource PrimaryButton}" Command="{Binding CreateCommand}" />
+                    <Button AutomationProperties.AutomationId="OpenPayRunButton" Content="Open" Command="{Binding OpenCommand}" />
+                    <Button AutomationProperties.AutomationId="DeletePayRunButton" Content="Delete"
+                            Style="{StaticResource DangerButton}" Command="{Binding DeleteCommand}" />
+                </StackPanel>
+            </WrapPanel>
+
+            <TextBlock Style="{StaticResource ErrorText}" Margin="0,0,0,8" Text="{Binding ErrorMessage}"
+                       AutomationProperties.AutomationId="PayRunsError"
+                       Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVisibility}}" />
+        </StackPanel>
+
+        <DataGrid AutomationProperties.AutomationId="PayRunsGrid"
+                  AutomationProperties.Name="Pay runs"
+                  ItemsSource="{Binding PayRuns}"
+                  SelectedItem="{Binding SelectedPayRun}"
+                  MouseDoubleClick="OnRowDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Period" Binding="{Binding PeriodLabel}" SortMemberPath="PeriodStart" Width="*" />
+                <DataGridTextColumn Header="Pay date" Binding="{Binding PayDate, StringFormat=d}" Width="100" />
+                <DataGridTemplateColumn Header="Status" SortMemberPath="Status" Width="110">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource StatusBadge}">
+                                <TextBlock Text="{Binding Status}" FontSize="11" />
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Payslips" Binding="{Binding PayslipCount}" Width="80" ElementStyle="{StaticResource NumericCell}" />
+                <DataGridTextColumn Header="Total gross" Binding="{Binding TotalGross, StringFormat=C2}" Width="130" ElementStyle="{StaticResource NumericCell}" />
+                <DataGridTextColumn Header="Total net" Binding="{Binding TotalNet, StringFormat=C2}" Width="130" ElementStyle="{StaticResource NumericCell}" />
+                <DataGridCheckBoxColumn Header="Locked" Binding="{Binding IsLocked, Mode=OneWay}" Width="70" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

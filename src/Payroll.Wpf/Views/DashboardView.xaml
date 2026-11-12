@@ -1,0 +1,76 @@
+<UserControl x:Class="Payroll.Wpf.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AutomationProperties.AutomationId="DashboardView">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Dashboard" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="{Binding Greeting}" Style="{StaticResource PageSubtitle}" />
+
+            <UniformGrid Columns="4" Margin="-6,0">
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="Active headcount" Style="{StaticResource KpiLabel}" />
+                        <TextBlock AutomationProperties.AutomationId="KpiHeadcount" Text="{Binding Headcount}" Style="{StaticResource KpiValue}" />
+                        <TextBlock Foreground="{StaticResource MutedTextBrush}" FontSize="12">
+                            <Run Text="{Binding InactiveCount, Mode=OneWay}" /><Run Text=" inactive" />
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="Last payroll (gross)" Style="{StaticResource KpiLabel}" />
+                        <TextBlock AutomationProperties.AutomationId="KpiLastPayroll" Text="{Binding LastPayrollGross}" Style="{StaticResource KpiValue}" />
+                        <TextBlock Foreground="{StaticResource MutedTextBrush}" FontSize="12">
+                            <Run Text="{Binding LastPayrollPeriod, Mode=OneWay}" /><Run Text=" · net " /><Run Text="{Binding LastPayrollNet, Mode=OneWay}" />
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="Pending timesheets" Style="{StaticResource KpiLabel}" />
+                        <TextBlock AutomationProperties.AutomationId="KpiPendingTimesheets" Text="{Binding PendingTimesheets}" Style="{StaticResource KpiValue}" />
+                        <Button AutomationProperties.AutomationId="ReviewTimesheetsLink" Content="Review"
+                                Style="{StaticResource LinkButton}" HorizontalAlignment="Left"
+                                Command="{Binding OpenPendingTimesheetsCommand}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="Next pay date" Style="{StaticResource KpiLabel}" />
+                        <TextBlock AutomationProperties.AutomationId="KpiNextPayDate" Text="{Binding NextPayDate, StringFormat='MMM d, yyyy'}" Style="{StaticResource KpiValue}" />
+                        <Button AutomationProperties.AutomationId="OpenPayRunsLink" Content="Pay runs"
+                                Style="{StaticResource LinkButton}" HorizontalAlignment="Left"
+                                Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}"
+                                Command="{Binding OpenPayRunsCommand}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitle}">
+                        <Run Text="Gross pay by department · " /><Run Text="{Binding LastPayrollPeriod, Mode=OneWay}" />
+                    </TextBlock>
+                    <ItemsControl AutomationProperties.AutomationId="DepartmentChart" ItemsSource="{Binding Bars}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                                    <Border Grid.Column="1" Height="18" Width="{Binding BarWidth}" Background="{StaticResource PrimaryBrush}" CornerRadius="3" />
+                                    <TextBlock Grid.Column="2" Margin="8,0,0,0" Text="{Binding ValueText}" VerticalAlignment="Center"
+                                               Foreground="{StaticResource MutedTextBrush}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

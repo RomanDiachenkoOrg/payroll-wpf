@@ -1,0 +1,65 @@
+<UserControl x:Class="Payroll.Wpf.Views.DepartmentsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AutomationProperties.AutomationId="DepartmentsView">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Departments" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="A department can only be deleted when it has no employees." Style="{StaticResource PageSubtitle}" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <Button AutomationProperties.AutomationId="NewDepartmentButton" Content="New department"
+                        Style="{StaticResource PrimaryButton}" Command="{Binding NewCommand}" />
+                <Button AutomationProperties.AutomationId="EditDepartmentButton" Content="Edit" Command="{Binding EditCommand}" />
+                <Button AutomationProperties.AutomationId="DeleteDepartmentButton" Content="Delete"
+                        Style="{StaticResource DangerButton}" Command="{Binding DeleteCommand}" />
+                <Button AutomationProperties.AutomationId="DepartmentEmployeesButton" Content="Show employees"
+                        Command="{Binding ShowEmployeesCommand}" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Editor -->
+        <Border DockPanel.Dock="Right" Width="300" Margin="12,0,0,0" Style="{StaticResource Card}" VerticalAlignment="Top"
+                AutomationProperties.AutomationId="DepartmentEditor"
+                Visibility="{Binding IsEditorOpen, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel>
+                <TextBlock Text="{Binding EditorTitle}" Style="{StaticResource SectionTitle}" />
+                <StackPanel Style="{StaticResource FormField}">
+                    <Label Content="_Name *" Target="{Binding ElementName=NameBox}" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="NameBox" AutomationProperties.AutomationId="DepartmentName"
+                             Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <StackPanel Style="{StaticResource FormField}">
+                    <Label Content="_Code *" Target="{Binding ElementName=CodeBox}" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="CodeBox" AutomationProperties.AutomationId="DepartmentCode" CharacterCasing="Upper"
+                             Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <StackPanel Style="{StaticResource FormField}">
+                    <Label Content="Cost c_enter" Target="{Binding ElementName=CostCenterBox}" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="CostCenterBox" AutomationProperties.AutomationId="DepartmentCostCenter"
+                             Text="{Binding CostCenter, UpdateSourceTrigger=PropertyChanged, TargetNullValue=''}" />
+                </StackPanel>
+                <TextBlock Style="{StaticResource ErrorText}" Margin="0,0,0,8" Text="{Binding ErrorMessage}"
+                           AutomationProperties.AutomationId="DepartmentError"
+                           Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVisibility}}" />
+                <StackPanel Orientation="Horizontal">
+                    <Button AutomationProperties.AutomationId="SaveDepartmentButton" Content="Save"
+                            Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}" />
+                    <Button AutomationProperties.AutomationId="CancelDepartmentButton" Content="Cancel" Command="{Binding CancelEditCommand}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <DataGrid AutomationProperties.AutomationId="DepartmentsGrid"
+                  AutomationProperties.Name="Departments"
+                  ItemsSource="{Binding Departments}"
+                  SelectedItem="{Binding SelectedDepartment}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+                <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="80" />
+                <DataGridTextColumn Header="Cost center" Binding="{Binding CostCenter}" Width="110" />
+                <DataGridTextColumn Header="Active employees" Binding="{Binding ActiveEmployees}" Width="130" ElementStyle="{StaticResource NumericCell}" />
+                <DataGridTextColumn Header="Total employees" Binding="{Binding TotalEmployees}" Width="120" ElementStyle="{StaticResource NumericCell}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

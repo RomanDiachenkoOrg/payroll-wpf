@@ -1,0 +1,83 @@
+<UserControl x:Class="Payroll.Wpf.Views.TimesheetEditView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AutomationProperties.AutomationId="TimesheetEditView">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="900" HorizontalAlignment="Left">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+                    <TextBlock Text="{Binding WeekLabel}" Style="{StaticResource PageSubtitle}" />
+                </StackPanel>
+                <Button DockPanel.Dock="Right" VerticalAlignment="Top" Margin="0"
+                        AutomationProperties.AutomationId="TimesheetBack" Content="Back" Command="{Binding BackCommand}" />
+            </DockPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <TextBlock Text="Status:" Margin="0,0,8,0" VerticalAlignment="Center" />
+                <Border Style="{StaticResource StatusBadge}">
+                    <TextBlock AutomationProperties.AutomationId="TimesheetStatus" Text="{Binding Status}" />
+                </Border>
+                <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource DangerBrush}"
+                           Text="{Binding Sheet.RejectionReason, StringFormat='Rejected: {0}'}"
+                           Visibility="{Binding Sheet.RejectionReason, Converter={StaticResource NullToVisibility}}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <ItemsControl AutomationProperties.AutomationId="TimesheetDays" ItemsSource="{Binding Days}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="7" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="4,0,4,16">
+                                    <Label Content="{Binding DayName}" Target="{Binding ElementName=HoursBox}" Style="{StaticResource FieldLabel}"
+                                           HorizontalAlignment="Center" />
+                                    <TextBlock Text="{Binding Date, StringFormat='MMM d'}" HorizontalAlignment="Center"
+                                               Foreground="{StaticResource MutedTextBrush}" FontSize="11" Margin="0,0,0,4" />
+                                    <TextBox x:Name="HoursBox"
+                                             AutomationProperties.AutomationId="{Binding AutomationId}"
+                                             AutomationProperties.Name="{Binding DayName}"
+                                             HorizontalContentAlignment="Center"
+                                             IsReadOnly="{Binding IsEditable, Converter={StaticResource InverseBool}}"
+                                             Text="{Binding Hours, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock FontSize="15" FontWeight="SemiBold" Margin="4,0,0,12">
+                        <Run Text="Total: " /><Run AutomationProperties.AutomationId="TimesheetTotal" Text="{Binding TotalHours, Mode=OneWay, StringFormat='0.##'}" /><Run Text=" h" />
+                    </TextBlock>
+
+                    <Label Content="_Notes" Target="{Binding ElementName=NotesBox}" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="NotesBox" AutomationProperties.AutomationId="TimesheetNotes"
+                             Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap"
+                             MinHeight="60" VerticalContentAlignment="Top"
+                             IsReadOnly="{Binding IsEditable, Converter={StaticResource InverseBool}}" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Style="{StaticResource ErrorText}" Margin="0,10,0,0" Text="{Binding ErrorMessage}"
+                       AutomationProperties.AutomationId="TimesheetError"
+                       Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVisibility}}" />
+
+            <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                <Button AutomationProperties.AutomationId="SaveTimesheetButton" Content="Save draft" Command="{Binding SaveCommand}"
+                        Visibility="{Binding IsEditable, Converter={StaticResource BoolToVisibility}}" />
+                <Button AutomationProperties.AutomationId="SubmitTimesheetButton" Content="Submit" Style="{StaticResource PrimaryButton}"
+                        Command="{Binding SubmitCommand}"
+                        Visibility="{Binding IsEditable, Converter={StaticResource BoolToVisibility}}" />
+                <Button AutomationProperties.AutomationId="ApproveTimesheetDetailButton" Content="Approve" Style="{StaticResource SuccessButton}"
+                        Command="{Binding ApproveCommand}"
+                        Visibility="{Binding CanReview, Converter={StaticResource BoolToVisibility}}" />
+                <Button AutomationProperties.AutomationId="RejectTimesheetDetailButton" Content="Reject" Style="{StaticResource DangerButton}"
+                        Command="{Binding RejectCommand}"
+                        Visibility="{Binding CanReview, Converter={StaticResource BoolToVisibility}}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

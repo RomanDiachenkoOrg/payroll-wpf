@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:Payroll.Wpf.ViewModels"
+                    xmlns:v="clr-namespace:Payroll.Wpf.Views">
+
+    <!-- Maps page view models to their views; the shell's ContentControl picks them up implicitly. -->
+    <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><v:DashboardView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:EmployeesViewModel}"><v:EmployeesView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:EmployeeDetailViewModel}"><v:EmployeeDetailView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:TimesheetsViewModel}"><v:TimesheetsView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:TimesheetEditViewModel}"><v:TimesheetEditView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:PayRunsViewModel}"><v:PayRunsView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:PayRunDetailViewModel}"><v:PayRunDetailView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:PayslipViewModel}"><v:PayslipView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:DepartmentsViewModel}"><v:DepartmentsView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ReportsViewModel}"><v:ReportsView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><v:SettingsView /></DataTemplate>
+
+</ResourceDictionary>
