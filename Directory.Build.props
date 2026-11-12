@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Company>Acme Corp</Company>
+    <Product>Acme Payroll</Product>
+    <Version>1.2.0</Version>
+  </PropertyGroup>
+</Project>
