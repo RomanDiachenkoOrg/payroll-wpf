@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore Payroll.sln
+
+      - name: Build
+        run: dotnet build Payroll.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test Payroll.sln --configuration Release --no-build --logger "trx;LogFileName=test-results.trx" --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults
+
+      - name: Publish desktop app
+        run: dotnet publish src/Payroll.Wpf/Payroll.Wpf.csproj --configuration Release --runtime win-x64 --self-contained false --output publish/win-x64
+
+      - name: Upload app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Payroll.Wpf-win-x64
+          path: publish/win-x64
+          if-no-files-found: error
