@@ -1,0 +1,42 @@
+# Qualinaut: what to test in this project and what to produce.
+# Written by Qualinaut 0.5.9.25.
+# Values can use environment variables: ${NAME} or ${NAME:-default}.
+version: 1  # the layout of this file; `qlt migrate` upgrades it
+name: "payroll-wpf"
+
+targets:
+  - id: app
+    platform: desktop
+    app: "src/Payroll.Wpf/bin/Release/net8.0-windows/Payroll.Wpf.exe"  # file, package or bundle id
+    # .NET 8 WPF (global.json: SDK 8.0.x; the CI workflow sets it up with actions/setup-dotnet).
+    build: "dotnet build src/Payroll.Wpf/Payroll.Wpf.csproj -c Release"
+    # Data: SQLite at %LOCALAPPDATA%/AcmePayroll/payroll.db, migrated and seeded on start;
+    # emptied on every restart by `ui-explorer.driver.reset: clear_data` / `data_dirs`
+    # (qlt.settings.yaml).
+    # sandbox:
+    #   provider: process
+    #   ...
+
+sources:
+  repos: ["."]  # source code: routes, guards, data access
+  docs: []  # specifications: md, txt, html, pdf, docx, OpenAPI
+  chats: []  # chat exports (Slack folders, JSON, text)
+
+oracle:
+  type: requirements  # requirements | recorded_snapshot | live_reference
+
+policy: intended  # intended | strict (pin observed behavior, bug for bug)
+
+pipeline:
+  goals: [test.results]  # test.results = explore, requirements, tests, run them
+  agents:  # which agents run; their options: qlt.settings.yaml
+    ui-explorer: {}
+    test-generator: {}
+    # vision-analyzer: {}  # needs qualinaut[vision] and ANTHROPIC_API_KEY
+  gates: []  # artifact kinds to approve before the pipeline continues
+
+# Own flows for `qlt run <name>`, next to the built-in discover/requirements/tests/code:
+flows: {}
+#  smoke:
+#    goals: [test.results]
+#    agents: {test-validator: {markers: smoke}}

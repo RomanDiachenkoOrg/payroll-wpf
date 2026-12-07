@@ -35,3 +35,7 @@ coverage*.xml
 ## OS
 Thumbs.db
 .DS_Store
+
+# qualinaut: local state and secrets
+.qlt/
+.env
